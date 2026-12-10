@@ -1,0 +1,7 @@
+Abrir: clique duas vezes em index.html
+WhatsApp: no fim do index.html, preencha window.WHATSAPP
+Publicar: envie index.html, site.js e a pasta img
+
+Só para quem for alterar a cena 3D (pasta src), gere o site.js de novo:
+  npm i three esbuild
+  npx esbuild src/principal.js --bundle --minify --loader:.png=dataurl --loader:.webp=dataurl --define:BENCH=false --outfile=site.js
