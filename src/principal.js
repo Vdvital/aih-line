@@ -74,9 +74,11 @@ addEventListener('keydown', e => e.key === 'Escape' && fecha());
 
 /* ---------- formulário → WhatsApp ---------- */
 const form = $('#pedido'), aviso = $('#aviso');
+let vez = Math.floor(Math.random() * 2); // os envios se alternam entre os números; cada visitante começa num deles ao acaso
 form.addEventListener('submit', e => {
   e.preventDefault();
-  const num = (window.WHATSAPP || '').replace(/\D/g, '');
+  const nums = [].concat(window.WHATSAPP || []).map(n => String(n).replace(/\D/g, '')).filter(Boolean);
+  const num = nums.length ? nums[vez++ % nums.length] : '';
   if (!num) { aviso.textContent = 'O WhatsApp da loja ainda não foi configurado neste site.'; return; }
   const f = new FormData(form);
   const t = `Olá! Sou ${f.get('nome')}${f.get('empresa') ? ', da ' + f.get('empresa') : ''}.\nInteresse: ${f.get('interesse')}${f.get('msg') ? '\n' + f.get('msg') : ''}`;
